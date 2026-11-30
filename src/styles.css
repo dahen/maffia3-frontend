@@ -363,3 +363,17 @@ button.selected { color:var(--accent); border-color:var(--accent); background:va
 .update-job p,.update-confirm p { margin:10px 0; line-height:1.6; }
 .update-job button { display:block; margin-top:12px; }
 .update-confirm > div { display:flex; flex-wrap:wrap; gap:8px; }
+.player-preview-drawer { width:390px; }
+.preview-controls { padding:10px 14px; display:flex; flex-direction:column; gap:8px; border-bottom:1px solid var(--line); font-size:12px; }
+.preview-controls label { display:flex; align-items:center; gap:8px; }
+.preview-controls select { flex:1; min-width:0; }
+.preview-controls p { margin:0; color:var(--muted); }
+.preview-write input { width:auto; }
+.preview-scroll { overflow-y:auto; min-height:0; flex:1; }
+.player-preview-drawer .player-app { min-height:0; font-size:13px; }
+.player-preview-drawer .player-content { padding:10px; gap:10px; }
+.player-preview-drawer .player-header { padding:10px; }
+.player-preview-drawer .player-tabs { padding:8px 10px; top:0; }
+.player-preview-drawer .player-countdown { position:relative; }
+.player-preview-drawer .player-card { padding:12px; }
+.player-preview-drawer .player-app input,.player-preview-drawer .player-app textarea,.player-preview-drawer .player-app select { font-size:14px; }
