@@ -1,3 +1,4 @@
+import { playerLabel, orderedTargets } from '../playerNames.ts';
 import { PlayerPhoto } from './PlayerPhoto.tsx';
 import { useRef, useState } from 'react';
 import type { GameView, RoleView, PowerView } from '../api.ts';
@@ -12,7 +13,7 @@ export function ActionInput({ role, power, view, command, disabled = false }: { 
   const path = `/roles/${role.id}/powers/${power.id}/action`;
   if (power.type === 'None') return <span className="muted">Inget val behövs</span>;
   if (!power.enabled) return <span className="muted">Inte aktiverad</span>;
-  if (targetsPlayer(power.type)) return <select aria-label={`Simulera ${power.name} för ${role.player}`} disabled={disabled} value={power.action?.targetId ?? (power.action?.value === 'Ingen' ? 'none' : '')} onChange={e => { if (e.target.value) void command(path, { value: e.target.value === 'none' ? 'Ingen' : '', targetId: e.target.value === 'none' ? null : e.target.value }); }}><option value="">Välj spelare…</option><option value="none">Ingen</option>{view.targets.filter(t => t.alive || t.id === power.action?.targetId).map(t => <option key={t.id} value={t.id} disabled={!t.alive}>{t.name}{t.alive ? '' : ' (död)'}</option>)}</select>;
+  if (targetsPlayer(power.type)) return <select aria-label={`Simulera ${power.name} för ${role.player}`} disabled={disabled} value={power.action?.targetId ?? (power.action?.value === 'Ingen' ? 'none' : '')} onChange={e => { if (e.target.value) void command(path, { value: e.target.value === 'none' ? 'Ingen' : '', targetId: e.target.value === 'none' ? null : e.target.value }); }}><option value="">Välj spelare…</option><option value="none">Ingen</option>{orderedTargets(view).filter(t => t.alive || t.id === power.action?.targetId).map(t => <option key={t.id} value={t.id} disabled={!t.alive}>{playerLabel(t)}{t.alive ? '' : ' (död)'}</option>)}</select>;
   if (power.type === 'Yes/No') return <select aria-label={`Simulera ${power.name} för ${role.player}`} disabled={disabled} value={power.action?.value ?? ''} onChange={e => { if (e.target.value) void command(path, { value: e.target.value }); }}><option value="">Välj…</option><option>Ja</option><option>Nej</option></select>;
   return <form className="text-action" onSubmit={e => { e.preventDefault(); void command(path, { value: text }); }}><input aria-label={`Simulera ${power.name} för ${role.player}`} value={text} onChange={e => setText(e.target.value)} placeholder="Skriv ett val…" disabled={disabled}/><button disabled={disabled || !text.trim()} title="Lämna in">↵</button></form>;
 }

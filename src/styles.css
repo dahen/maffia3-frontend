@@ -377,3 +377,6 @@ button.selected { color:var(--accent); border-color:var(--accent); background:va
 .player-preview-drawer .player-countdown { position:relative; }
 .player-preview-drawer .player-card { padding:12px; }
 .player-preview-drawer .player-app input,.player-preview-drawer .player-app textarea,.player-preview-drawer .player-app select { font-size:14px; }
+
+.public-role-setting { display:inline-flex; align-items:center; gap:5px; font-size:11px; cursor:pointer; }
+.public-role-setting input { width:auto; margin:0; }
